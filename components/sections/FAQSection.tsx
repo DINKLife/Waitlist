@@ -1,85 +1,98 @@
 "use client";
 
+import { Accordion, AccordionItem } from "@heroui/accordion";
 import { BRAND_COLORS } from "@/constants/brand";
 import { ScrollAnimation } from "@/components/ui/ScrollAnimation";
 
 const faqItems = [
   {
-    id: "ai-help",
-    question: "What does the AI actually do?",
+    id: "what-is-dinklife",
+    question: "What is DINKLife?",
     answer:
-      "It plans travel, suggests wellness rhythms, and matches you with members and events based on your pace, budget, and goals.",
+      "DINKLife is an AI-guided community for DINK couples to plan travel, build wellness rhythms, and make FIRE-aligned choices together.",
   },
   {
-    id: "pricing",
-    question: "Will DINKLife be free?",
+    id: "how-does-ai-help",
+    question: "How does the AI help?",
     answer:
-      "Joining the waitlist is free. Founding members get early access and special pricing when we launch.",
+      "It personalizes recommendations, surfaces trips and rituals that fit your pace, and matches you with couples who share your goals.",
   },
   {
-    id: "launch",
-    question: "When will you launch?",
+    id: "what-do-i-get",
+    question: "What do I get by joining the waitlist?",
     answer:
-      "We are building now with a founding community. Waitlist members get the first invites to early access.",
+      "Early access as a founding member, behind-the-scenes updates, and founder-only pricing when we launch.",
   },
   {
-    id: "privacy",
-    question: "How is my data handled?",
+    id: "is-it-free",
+    question: "Is joining the waitlist free?",
     answer:
-      "We do not sell personal data. You control what you share and can opt out at any time.",
+      "Yes. It is free to join, and there is no obligation to buy anything.",
   },
   {
-    id: "for-who",
-    question: "Who is this built for?",
+    id: "who-is-this-for",
+    question: "Who is DINKLife for?",
     answer:
-      "Adventurers, digital nomads, and people designing an intentional, flexible life—who want smarter travel, better wellness routines, and a community that fits.",
+      "DINK couples who want a modern, intentional lifestyle with better travel, wellness, and long-term financial clarity.",
   },
   {
-    id: "benefits",
-    question: "What do I get on the waitlist?",
+    id: "when-will-launch",
+    question: "When will DINKLife launch?",
     answer:
-      "Early access when we open invites, founder-only pricing at launch, and occasional updates as we ship new features.",
+      "We are building with our founding community now. Join the waitlist to be first in line and get launch updates.",
   },
 ];
 
 export default function FAQSection() {
   return (
-    <section className="w-full bg-white py-12 md:py-16 px-6 md:px-12 lg:px-20">
-      <div className="max-w-5xl mx-auto">
+    <section className="w-full bg-white py-16 md:py-20 px-6 md:px-12 lg:px-20">
+      <div className="max-w-4xl mx-auto">
         {/* Header */}
         <ScrollAnimation delay={0} direction="fadeUp" duration={0.8}>
-          <div className="text-center mb-8 md:mb-10">
-            <h2
-              className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 uppercase tracking-tight"
-              style={{ color: BRAND_COLORS.primary.dark }}
-            >
+          <div className="text-center mb-10 md:mb-12">
+            <p className="text-xs md:text-sm uppercase tracking-[0.35em] text-[#002860]/60">
+              FAQ
+            </p>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" style={{ color: BRAND_COLORS.primary.dark }}>
               Frequently Asked Questions
             </h2>
             <p
               className="text-lg md:text-xl max-w-2xl mx-auto"
               style={{ color: BRAND_COLORS.primary.dark }}
             >
-              Clear answers about the product, pricing, and launch timeline.
+              Quick answers on DINKLife, AI planning, and the waitlist.
             </p>
           </div>
         </ScrollAnimation>
 
-        {/* FAQ List */}
+        {/* FAQ Accordion */}
         <ScrollAnimation delay={200} direction="fadeUp" duration={0.8}>
           <div className="space-y-3">
-            {faqItems.map((item) => (
-              <div
-                key={item.id}
-                className="rounded-2xl border border-[#E1ECFF] bg-white px-5 py-4 shadow-[0_8px_24px_rgba(11,42,95,0.06)]"
-              >
-                <h3 className="text-base md:text-lg font-semibold text-[#002860]">
-                  {item.question}
-                </h3>
-                <p className="mt-2 text-sm md:text-base text-[#002860]/80 leading-relaxed">
-                  {item.answer}
-                </p>
-              </div>
-            ))}
+            <Accordion
+              className="gap-3"
+            >
+              {faqItems.map((item) => (
+                <AccordionItem
+                  key={item.id}
+                  aria-label={item.question}
+                  title={item.question}
+                  classNames={{
+                    base: "border border-[#E1ECFF] rounded-xl bg-white",
+                    trigger:
+                      "px-5 py-4 rounded-xl hover:bg-[#F7FAFF] data-[open=true]:bg-[#F7FAFF] transition-colors duration-300",
+                    title: "text-[#002860] font-semibold text-sm md:text-base",
+                    indicator:
+                      "text-[#015EC2] data-[open=true]:text-[#002860] data-[open=true]:rotate-180 transition-transform duration-300",
+                    content:
+                      "px-5 pb-4 pt-1 border-t border-[#E1ECFF] text-[#002860]",
+                  }}
+                >
+                  <div className="text-sm md:text-base leading-relaxed text-[#002860]/80">
+                    {item.answer}
+                  </div>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
         </ScrollAnimation>
       </div>

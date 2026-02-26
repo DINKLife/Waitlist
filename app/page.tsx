@@ -4,7 +4,6 @@ import HeroSection from "@/components/features/waitlist/HeroSection";
 import WhyDinkLifeSection from "@/components/sections/WhyDinkLifeSection";
 import WhatYouGetSection from "@/components/sections/WhatYouGetSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
-import FounderMessageSection from "@/components/sections/FounderMessageSection";
 import FAQSection from "@/components/sections/FAQSection";
 import {
   getOrganizationStructuredData,
@@ -54,10 +53,6 @@ export default function Home() {
           <FAQSection />
         </section>
 
-        {/* Founder Message Section */}
-        <section className="min-h-screen w-full">
-          <FounderMessageSection />
-        </section>
       </div>
     </>
   );

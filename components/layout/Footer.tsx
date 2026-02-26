@@ -49,8 +49,7 @@ export default function Footer() {
               className="text-sm leading-relaxed text-center md:text-left max-w-md"
               style={{ color: BRAND_COLORS.primary.light, opacity: 0.8 }}
             >
-              A healing platform built by someone who knows what it&apos;s like
-              to be drowning – and who fought their way back.
+              Life&apos;s greatest currency is time.
             </p>
           </div>
 

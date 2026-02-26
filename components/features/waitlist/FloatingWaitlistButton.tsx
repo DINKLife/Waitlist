@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import { Button } from "@heroui/button";
 
 import { BRAND_COLORS } from "@/constants/brand";
@@ -62,7 +63,7 @@ export function FloatingWaitlistButton() {
 
   return (
     <>
-      {/* Floating Button */}
+      {/* Floating Waitlist Button */}
       <div
         className={`fixed z-50 transition-all duration-500 ease-out
           ${isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"}
@@ -130,6 +131,33 @@ export function FloatingWaitlistButton() {
           />
         )}
       </div>
+
+      {/* Floating Logo Icon */}
+      <button
+        type="button"
+        aria-label="Open waitlist"
+        onClick={openWaitlistModal}
+        className={`fixed z-50 transition-all duration-500 ease-out
+          ${isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}
+          top-5 left-5 md:top-6 md:left-6
+          h-12 w-12 md:h-14 md:w-14
+          rounded-full border border-white/20
+          bg-[#0B2A5F]/80 backdrop-blur-md shadow-lg
+          hover:scale-105 hover:shadow-xl
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80
+          pointer-events-auto
+        `}
+      >
+        <span className="relative block h-full w-full rounded-full overflow-hidden">
+          <Image
+            src="/favicon.svg"
+            alt="DINKLife"
+            fill
+            className="object-contain p-2 brightness-0 invert"
+            priority
+          />
+        </span>
+      </button>
     </>
   );
 }

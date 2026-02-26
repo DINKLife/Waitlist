@@ -7,11 +7,12 @@ import {
   ModalHeader,
   ModalBody,
   ModalFooter,
+  useDisclosure,
 } from "@heroui/modal";
 import { Button } from "@heroui/button";
-import { Input } from "@heroui/input";
 
 import { BRAND_COLORS } from "@/constants/brand";
+import { FOUNDERS_TIERS } from "@/constants/founders-tiers";
 
 type WaitlistModalContextValue = {
   openWaitlistModal: () => void;
@@ -21,6 +22,8 @@ type WaitlistModalContextValue = {
 const WaitlistModalContext = createContext<WaitlistModalContextValue | null>(
   null,
 );
+
+const ModalRoot = Modal as unknown as React.ComponentType<any>;
 
 export function useWaitlistModal() {
   const ctx = useContext(WaitlistModalContext);
@@ -38,52 +41,110 @@ export function WaitlistModalProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [loadingTier, setLoadingTier] = useState<string | null>(null);
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
   const openWaitlistModal = useCallback(() => {
-    setEmail("");
-    setName("");
     setError(null);
-    setSuccess(false);
-    setLoading(false);
-    setIsOpen(true);
+    setLoadingTier(null);
+    onOpen();
+    // #region agent log
+    fetch("http://127.0.0.1:7242/ingest/ce7c4f5c-37e4-4479-ae77-cd285fcb84b1", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Debug-Session-Id": "45aa29",
+      },
+      body: JSON.stringify({
+        sessionId: "45aa29",
+        runId: "post-fix",
+        hypothesisId: "H9",
+        location: "contexts/WaitlistModalContext.tsx:55",
+        message: "Stripe modal opened",
+        data: { tierCount: FOUNDERS_TIERS.length },
+        timestamp: Date.now(),
+      }),
+    }).catch(() => {});
+    // #endregion agent log
   }, []);
 
   const closeWaitlistModal = useCallback(() => {
-    setIsOpen(false);
-  }, []);
+    onOpenChange();
+  }, [onOpenChange]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleCheckout = async (tierId: string) => {
     setError(null);
-    setLoading(true);
+    setLoadingTier(tierId);
     try {
-      const res = await fetch("/api/waitlist/signup", {
+      // #region agent log
+      fetch(
+        "http://127.0.0.1:7242/ingest/ce7c4f5c-37e4-4479-ae77-cd285fcb84b1",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Debug-Session-Id": "45aa29",
+          },
+          body: JSON.stringify({
+            sessionId: "45aa29",
+            runId: "post-fix",
+            hypothesisId: "H10",
+            location: "contexts/WaitlistModalContext.tsx:78",
+            message: "Stripe checkout requested",
+            data: { tierId },
+            timestamp: Date.now(),
+          }),
+        },
+      ).catch(() => {});
+      // #endregion agent log
+
+      const res = await fetch("/api/stripe/create-checkout-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: email.trim(),
-          name: name.trim() || undefined,
-        }),
+        body: JSON.stringify({ tierId }),
       });
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
         setError(data.error ?? "Something went wrong. Please try again.");
-        setLoading(false);
+        setLoadingTier(null);
 
         return;
       }
-      setSuccess(true);
+
+      if (data?.url) {
+        // #region agent log
+        fetch(
+          "http://127.0.0.1:7242/ingest/ce7c4f5c-37e4-4479-ae77-cd285fcb84b1",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Debug-Session-Id": "45aa29",
+            },
+            body: JSON.stringify({
+              sessionId: "45aa29",
+              runId: "post-fix",
+              hypothesisId: "H11",
+              location: "contexts/WaitlistModalContext.tsx:109",
+              message: "Stripe checkout redirecting",
+              data: { tierId },
+              timestamp: Date.now(),
+            }),
+          },
+        ).catch(() => {});
+        // #endregion agent log
+
+        window.location.href = data.url;
+        return;
+      }
+
+      setError("Stripe session did not return a redirect URL.");
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
-      setLoading(false);
+      setLoadingTier(null);
     }
   };
 
@@ -95,111 +156,74 @@ export function WaitlistModalProvider({
   return (
     <WaitlistModalContext.Provider value={value}>
       {children}
-      <Modal
+      <ModalRoot
+        isOpen={isOpen}
+        placement="center"
+        size="md"
+        onOpenChange={(open: boolean) => {
+          if (!open) closeWaitlistModal();
+        }}
         classNames={{
           base: "border border-gray-200",
           header: "border-b border-gray-100",
           footer: "border-t border-gray-100",
         }}
-        isOpen={isOpen}
-        placement="center"
-        size="md"
-        onOpenChange={(open) => {
-          if (!open) closeWaitlistModal();
-        }}
       >
         <ModalContent>
-          <form onSubmit={handleSubmit}>
+          <div className="rounded-2xl overflow-hidden bg-white">
             <ModalHeader className="flex flex-col gap-1">
               <h2
                 className="text-xl font-bold"
                 style={{ color: BRAND_COLORS.primary.dark }}
               >
-                Get Early Access
+                Founders Club
               </h2>
               <p className="text-sm font-normal text-gray-600">
-                One AI co-pilot for community, travel, and wellness—built for
-                adventurers and intentional living. Less juggling. Smarter
-                plans. Real community.
+                Choose a founders tier to unlock early access and support the
+                build. You'll be redirected to Stripe checkout.
               </p>
             </ModalHeader>
             <ModalBody>
-              {success ? (
-                <div className="text-center text-gray-700 py-4 space-y-2">
-                  <p>
-                    You&apos;re on the list. Check your email for a welcome
-                    message.
+              <div className="flex flex-col gap-3">
+                {error && (
+                  <p className="text-sm text-red-600" role="alert">
+                    {error}
                   </p>
-                  <p className="text-sm">
-                    We&apos;ll email you when early access opens and with
-                    occasional updates.
-                  </p>
+                )}
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {FOUNDERS_TIERS.map((tier) => (
+                    <button
+                      key={tier.id}
+                      type="button"
+                      onClick={() => handleCheckout(tier.id)}
+                      className="rounded-lg border border-gray-200 bg-white px-4 py-3 text-left shadow-sm transition hover:border-blue-200 hover:shadow-md"
+                      aria-label={`Choose ${tier.name}`}
+                      disabled={Boolean(loadingTier)}
+                    >
+                      <div className="text-sm font-semibold text-gray-900">
+                        {tier.name}
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        {tier.priceLabel}
+                      </div>
+                      {loadingTier === tier.id && (
+                        <div className="mt-2 text-xs text-blue-600">
+                          Redirecting...
+                        </div>
+                      )}
+                    </button>
+                  ))}
                 </div>
-              ) : (
-                <div className="flex flex-col gap-4">
-                  {error && (
-                    <p className="text-sm text-red-600" role="alert">
-                      {error}
-                    </p>
-                  )}
-                  <Input
-                    isRequired
-                    autoComplete="email"
-                    label="Email"
-                    placeholder="you@example.com"
-                    type="email"
-                    value={email}
-                    onValueChange={setEmail}
-                  />
-                  <Input
-                    autoComplete="name"
-                    label="Name (optional)"
-                    placeholder="Your name"
-                    type="text"
-                    value={name}
-                    onValueChange={setName}
-                  />
-                </div>
-              )}
+              </div>
             </ModalBody>
             <ModalFooter>
-              {success ? (
-                <Button
-                  style={{
-                    background: `linear-gradient(135deg, ${BRAND_COLORS.primary.dark} 0%, ${BRAND_COLORS.primary.main} 100%)`,
-                    color: "white",
-                  }}
-                  type="button"
-                  onPress={closeWaitlistModal}
-                >
-                  Done
-                </Button>
-              ) : (
-                <>
-                  <Button
-                    type="button"
-                    variant="light"
-                    onPress={closeWaitlistModal}
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    isDisabled={loading}
-                    isLoading={loading}
-                    style={{
-                      background: `linear-gradient(135deg, ${BRAND_COLORS.primary.dark} 0%, ${BRAND_COLORS.primary.main} 100%)`,
-                      color: "white",
-                    }}
-                    type="submit"
-                  >
-                    Get Early Access
-                  </Button>
-                </>
-              )}
+              <Button type="button" variant="light" onPress={closeWaitlistModal}>
+                Close
+              </Button>
             </ModalFooter>
-          </form>
+          </div>
         </ModalContent>
-      </Modal>
+      </ModalRoot>
     </WaitlistModalContext.Provider>
   );
 }

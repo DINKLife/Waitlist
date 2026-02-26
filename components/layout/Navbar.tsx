@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { SOCIAL_LINKS } from "@/constants/social-links";
 import { BRAND_COLORS } from "@/constants/brand";
 import { useWaitlistModal } from "@/contexts/WaitlistModalContext";
 
@@ -70,31 +69,6 @@ export default function Navbar() {
               DINKLIFE
             </span>
           </Link>
-
-          {/* Center Content - Social Links */}
-          <div className="flex items-center justify-center flex-1 px-2 sm:px-4">
-            <div className="flex items-center space-x-3 sm:space-x-6">
-              {SOCIAL_LINKS.map((social) => (
-                <Link
-                  key={social.name}
-                  aria-label={social.ariaLabel}
-                  className="transition-all duration-200 hover:scale-110"
-                  href={social.href}
-                  rel="noopener noreferrer"
-                  style={{ color: BRAND_COLORS.primary.light }}
-                  target="_blank"
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = BRAND_COLORS.white;
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = BRAND_COLORS.primary.light;
-                  }}
-                >
-                  <social.icon size={20} />
-                </Link>
-              ))}
-            </div>
-          </div>
 
           {/* Right Side - CTA */}
           <button

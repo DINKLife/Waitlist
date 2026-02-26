@@ -12,16 +12,16 @@ export default function FounderMessageSection() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
               {
+                title: "AI-first planning",
+                body: "Turn big goals into clear, personalized next steps.",
+              },
+              {
                 title: "Community that fits",
-                body: "Match with members who share your pace, priorities, and schedule.",
+                body: "Meet couples who share your pace, priorities, and season of life.",
               },
               {
-                title: "Wellness that sticks",
-                body: "Lightweight rituals and resets that actually fit real life.",
-              },
-              {
-                title: "Travel, simplified",
-                body: "AI-guided trip ideas tailored to budget, energy, and timing.",
+                title: "Wellness + FIRE alignment",
+                body: "Rituals, travel, and money choices that support long-term freedom.",
               },
             ].map((card) => (
               <div
@@ -42,7 +42,7 @@ export default function FounderMessageSection() {
         <ScrollAnimation delay={150} direction="fadeUp" duration={0.9}>
           <div className="rounded-3xl border border-[#E1ECFF] bg-white p-6 md:p-8 shadow-sm">
             <div className="flex flex-col sm:flex-row items-start gap-5">
-              <div className="relative h-24 w-24 md:h-28 md:w-28 rounded-2xl overflow-hidden border border-white shadow-md flex-shrink-0">
+              <div className="relative h-16 w-16 md:h-20 md:w-20 rounded-2xl overflow-hidden border border-[#E1ECFF] bg-white flex-shrink-0">
                 <Image
                   fill
                   priority
@@ -62,11 +62,9 @@ export default function FounderMessageSection() {
                   Building DINKLife for modern members
                 </p>
                 <p className="text-base md:text-lg text-[#002860] leading-relaxed mt-4">
-                  I built DINKLife as a community for people who want to plan
-                  travel, wellness, and money in one place—without the
-                  scattered spreadsheets and tabs. We're building a simple AI
-                  co-pilot so members can make smarter decisions without
-                  losing the human touch.
+                  I built DINKLife to blend AI guidance with real community so
+                  DINK couples can plan travel, build wellness rhythms, and make
+                  FIRE-aligned decisions together—without the noise.
                 </p>
                 <p className="text-sm text-[#002860]/70 mt-4">
                   — Timothy Brown, Founder

@@ -55,7 +55,15 @@ export function getFAQStructuredData() {
         name: "What is DINKLife?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "DINKLife is a platform designed for people living the DINK (Dual Income No Kids) lifestyle. It provides tools, resources, and a community tailored for members of the DINK community.",
+          text: "DINKLife is an AI-guided community for DINK couples to plan travel, build wellness rhythms, and make FIRE-aligned choices together.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How does the AI help?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "It personalizes recommendations, surfaces trips and rituals that fit your pace, and matches you with couples who share your goals.",
         },
       },
       {
@@ -63,7 +71,7 @@ export function getFAQStructuredData() {
         name: "What do I get by joining the waitlist?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "When you join the waitlist, you'll receive: Early access to the DINKLife community as a founding member, Behind-the-scenes updates, and Founder-only pricing with lifetime discounted access.",
+          text: "Early access as a founding member, behind-the-scenes updates, and founder-only pricing when we launch.",
         },
       },
       {
@@ -71,15 +79,23 @@ export function getFAQStructuredData() {
         name: "Is joining the waitlist free?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes! Joining the waitlist is completely free, and there's no obligation to purchase anything.",
+          text: "Yes. It is free to join, and there is no obligation to buy anything.",
         },
       },
       {
         "@type": "Question",
-        name: "What is the DINK lifestyle?",
+        name: "Who is DINKLife for?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "DINK stands for Dual Income No Kids. It refers to people with dual income who have chosen not to have children, allowing them to focus on their careers, relationships, and personal growth.",
+          text: "DINK couples who want a modern, intentional lifestyle with better travel, wellness, and long-term financial clarity.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "When will DINKLife launch?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "We are building with our founding community now. Join the waitlist to be first in line and get launch updates.",
         },
       },
     ],

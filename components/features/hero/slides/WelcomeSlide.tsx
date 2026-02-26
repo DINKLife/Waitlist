@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Button } from "@heroui/button";
 
 import { BRAND_COLORS } from "@/constants/brand";
@@ -12,18 +13,26 @@ export function WelcomeSlide() {
     <>
       <div className="max-w-6xl mx-auto text-center space-y-7 md:space-y-8">
         <div className="space-y-4 md:space-y-5">
-          <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[110px] font-extrabold text-white leading-[0.92] tracking-tight">
-            <span className="bg-gradient-to-r from-[#E7F1FF] via-[#B8D3FF] to-[#8FB8FF] bg-clip-text text-transparent">
-              DINKLife.
-            </span>
-            <br />
-            <span className="text-white/85 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold">
+          <div className="mx-auto flex items-center justify-center">
+            <div className="relative h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 rounded-full bg-white/10 border border-white/20 shadow-sm">
+              <Image
+                src="/favicon.svg"
+                alt="DINKLife"
+                fill
+                className="object-contain p-2 brightness-0 invert"
+                priority
+              />
+            </div>
+          </div>
+          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold text-white leading-[0.95] tracking-tight">
+            <span className="text-white/90">
               AI-forward community.
             </span>
+            <br />
+            <span className="text-white/75 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold">
+              One place to plan, match, and go.
+            </span>
           </h1>
-          <p className="text-white/80 text-base md:text-lg max-w-xl mx-auto">
-            One place to plan, match, and go.
-          </p>
         </div>
 
         {/* Primary CTA Button - Centered and Above Trust Badges */}

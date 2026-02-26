@@ -6,7 +6,6 @@ export const HERO_SLIDES: HeroSlideData[] = [
   {
     id: "travel-welcome",
     title: "AI-First DINK Life",
-    backgroundImage: "",
     content: <WelcomeSlide />,
   },
 ];
